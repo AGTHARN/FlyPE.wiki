@@ -42,8 +42,11 @@ This page will guide you through the use of FlyPE's API. Do not copy this docume
 
 ## API Usage
 ### Config
-> 
+> This class is used to manage configs.
 > ```php
+> /** @var pocketmine\utils\Config[] */
+> public array $configs;
+>
 > /** Returns a config value in a file. Look at generateConfigs() for file name. */
 > public function getConfig(string $fileName, string $configName): mixed
 > /** Returns the default config value in the plugin. Used as a backup value for config values. */
@@ -54,6 +57,10 @@ This page will guide you through the use of FlyPE's API. Do not copy this docume
 > public function checkConfigs(): bool
 > /** Update the configs to the configs in the plugin. */
 > public function updateConfigs(array $configTypes): void
+> /** Updates the languages to the languages in the plugin. */
+> public function updateLanguageFiles(): void
+> /** Reloads all the configs. */
+> public function reloadConfigs(): void
 > ```
 
 ### Database
