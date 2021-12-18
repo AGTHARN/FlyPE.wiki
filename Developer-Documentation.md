@@ -1,6 +1,9 @@
 # Developer Documentation
 This page will guide you through the use of FlyPE's API. Do not copy this documentation blindly and use only what you need!
 
+***NOTE: THE DOCUMENTATION IS BASED ON AN UNRELEASED/UNPUSHED VERSION OF FLYPE!***\
+***CURRENTLY UPDATED FOR: v5.2.0***
+
 ## Getting Started
 ### Getting FlyPE Instance
 > Start by getting an instance of the plugin.
@@ -62,20 +65,129 @@ This page will guide you through the use of FlyPE's API. Do not copy this docume
 > /** Reloads all the configs. */
 > public function reloadConfigs(): void
 > ```
-
+***
 ### Database
+> This class is used to manage database providers.
+> ```php
+> public const SQLITE = 'sqlite';
+> public const MYSQL = 'mysql';
+> public const YAML = 'yaml';
+> public const JSON = 'json';
+> 
+> /** @var DataConnector */
+> public DataConnector $libasynql;
+> 
+> /** Initialize databases based on type. */
+> public function initDB(): void
+> /** Disable databases based on type. */
+> public function runDisable(): void
+> /** Returns the default keys and values of database. */
+> public function getDefaults(Player $player): array
+> /** Returns the type of database. */
+> public function getType(): string
+> ```
+***
 ### MessageTranslator (DEPRECATED)
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### Integration
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### Flight
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### SoundList
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### SoundManager
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### ParticleList
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### ParticleManager
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### EffectList
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### EffectManager
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### CapeList
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### CapeManager
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### FlightForm
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### SoundForm
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### ParticleForm
+> This class is
+> ```php
+> /** */
+> 
+> ```
+***
 ### EffectForm
+> This class is
+> ```php
+> /** */
+> 
+> ```
