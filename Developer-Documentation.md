@@ -1,7 +1,8 @@
 # Developer Documentation
-This page will guide you through the use of FlyPE's API. Do not copy this documentation blindly and use only what you need!
+This page will guide you through the use of FlyPE's API. The purpose of this documentation is to only make it easier to look. Do not copy this documentation blindly and use only what you need!
 
-***NOTE: THE DOCUMENTATION IS BASED ON AN UNRELEASED/UNPUSHED VERSION OF FLYPE!***\
+***NOTE: THE DOCUMENTATION IS BASED ON AN UNRELEASED/UNPUSHED VERSION OF FLYPE!***
+
 ***CURRENTLY UPDATED FOR: v5.2.0***
 
 ## Getting Started
@@ -9,14 +10,14 @@ This page will guide you through the use of FlyPE's API. Do not copy this docume
 > Start by getting an instance of the plugin.
 > Make sure that FlyPE has loaded in before using.
 > ```php
-> $flyPE = $this->plugin->getServer()->getPluginManager()->getPlugin('FlyPE');
+> $flyPE = Server::getInstance()->getPluginManager()->getPlugin('FlyPE');
 > ```
 
 ### Getting FlyPE's Classes
 > Upon getting an instance of the plugin, you'll have access to all the classes in the plugin.
 > They can be accessed through the class properties as shown below.
 > ```php
-> $flyPE = $this->plugin->getServer()->getPluginManager()->getPlugin('FlyPE');
+> $flyPE = Server::getInstance()->getPluginManager()->getPlugin('FlyPE');
 >
 > //$config = $flyPE->config;
 > //$dataBase = $flyPE->dataBase;
@@ -87,25 +88,37 @@ This page will guide you through the use of FlyPE's API. Do not copy this docume
 > public function getType(): string
 > ```
 ***
-### MessageTranslator (DEPRECATED)
-> This class is
+### MessageTranslator
+> This class is **(DEPRECATED)**.
 > ```php
-> /** */
-> 
+> /** Sends a translated message to a player. */
+> public function sendTranslated(CommandSender $sender, string $id): void
 > ```
 ***
 ### Integration
-> This class is
+> This class is used to manage integration with other plugins.
 > ```php
-> /** */
-> 
+> /** Returns whether another flight plugin is detected and will make a warning. */
+> public function checkFlightPlugins(): bool
+> /** Returns the names of the flight plugins detected. */
+> public function getFlightPlugins(): array
+> /** Returns whether plugin integration is required. */
+> public function isAdjustmentRequired(Player $player): bool
+> /** Returns the [name, instance] of integration plugins detected. */
+> public function getIntegrationPlugins(): array
 > ```
 ***
 ### Flight
 > This class is
 > ```php
-> /** */
-> 
+> /** Toggles flight for a player and adjusts based on parameters given. Returns successful or not. */
+> public function toggleFlight(Player $player, ?bool $toggleMode = null, ?int $flightTime = null, bool $ignoreWorld = false): bool
+> /** Returns whether flight is toggled for a player, including flight state check. */
+> public function isFlightToggled(Player $player, bool $strictCheck = false): bool
+> /** Returns whether gamemode is allowed. */
+> public function isGamemodeAllowed(Player $player): bool
+> /** Returns whether the world given is allowed. */
+> public function isWorldAllowed(World $world): bool
 > ```
 ***
 ### SoundList
