@@ -1,4 +1,6 @@
 # Developer Documentation
+![devdoc](https://media.discordapp.net/attachments/489366022172966922/922049514678931456/devdoc.png?width=1261&height=254)
+
 This page will guide you through the use of FlyPE's API. The purpose of this documentation is to only make it easier to look. Do not copy this documentation blindly and use only what you need!
 
 ***NOTE: THE DOCUMENTATION IS BASED ON AN UNRELEASED/UNPUSHED VERSION OF FLYPE!***
@@ -102,17 +104,53 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > ```
 ***
 ### Economy
-> This class is
+> This class is used to manage economy.
 > ```php
-> /** */
-> 
+> /** Returns an array of present economy plugins. Returns null if none found. */
+> public function getEconomyPlugin(): ?array
 > ```
 ***
 ### SessionManager
-> This class is
+> This class is used to manage player sessions.
 > ```php
-> /** */
-> 
+> /** Registers a new session for a player. */
+> public function registerSession(Player $player): void
+> /** Returns all player sessions. */
+> public function getSessions(): array
+> /** Returns a player's session by player. */
+> public function getSessionByPlayer(Player $player): PlayerSession
+> /** Returns a player's session by name. */
+> public function getSessionByName(string $playerName): PlayerSession
+> /** Returns a player's session by UUID. */
+> public function getSessionByUUID(string $uuid): PlayerSession
+> ```
+***
+### PlayerSession
+> This class is used to manage a player session.
+> ```php
+> /** Sends the player a translated message based on the id given. */
+> public function sendTranslated(string $id, bool $includePrefix = true): void
+> /** Returns a translated message based on the id given. */
+> public function getTranslated(string $id, bool $includePrefix = true): string
+> /** Reduces money the player has for an economy plugin. Returns successful or not. */
+> public function reduceMoney(float $amount): bool
+> /** Returns the player. */
+> public function getPlayer(): Player
+> /** Returns the database provider for the player. */
+> public function getProvider(): Provider
+> ```
+***
+### Provider 
+> This class is used to manage a player's data. (SQ & Data)
+> ```php
+> /** Sets a data value for a data key. */
+> public function setData(string $key, mixed $value): void
+> /** Returns the data value for a data key. */
+> public function extractData(string $key): mixed
+> /** Returns all data. */
+> public function getData(): array
+> /** Saves the data. (Check SQ & Data) */
+> public function saveData(): void
 > ```
 ***
 ### Integration
