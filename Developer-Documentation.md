@@ -183,7 +183,7 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > This class is used to list all available sounds.
 > ```php
 > /** @var string[] */
-> public array $allSounds = []; //check source code
+> public array $allSounds; // check source code
 >
 > /** Removes sounds that are excluded based on the cosmetic config. */
 > public function excludeSounds(): void
@@ -201,17 +201,28 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > ```
 ***
 ### ParticleList
-> This class is
+> This class is used to list all available particles.
 > ```php
-> /** */
-> 
+> /** @var string[] */
+> public array $allParticles; // check source code
+>
+> /** Removes particles that are excluded based on the cosmetic config. */
+> public function excludeParticles(): void
 > ```
 ***
 ### ParticleManager
 > This class is
 > ```php
-> /** */
-> 
+> /** Adds a new player particle session which would be handled in a task. Returns successful or not. */
+> public function addParticleSession(Player $player, string $particleReal): bool
+> /** Removes player particle session if it exists. Returns successful or not. */
+> public function removeParticleSession(Player $player): bool
+> /** Sets flight particle for a player. */
+> public function setFlightParticle(Player $player, string $particleName): void
+> /** Removes flight particle for a player. */
+> public function removeFlightParticle(Player $player): void
+> /** Returns particle based on the particle name given. Returns null if doesn't exist. */
+> public function getParticleFromString(string $particleName): ?Particle
 > ```
 ***
 ### EffectList
