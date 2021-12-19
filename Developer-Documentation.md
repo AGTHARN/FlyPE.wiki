@@ -63,6 +63,8 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > public function updateConfigs(array $configTypes): void
 > /** Updates the languages to the languages in the plugin. */
 > public function updateLanguageFiles(): void
+> /** Saves all resources/files in the plugin data folder. */
+> public function saveAllResources(): void
 > /** Reloads all the configs. */
 > public function reloadConfigs(): void
 > ```
@@ -91,6 +93,10 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 ### Util
 > This class is used to keep code that cannot be classified into a specific class.
 > ```php
+> /** Schedules repeating tasks. */
+> public function prepareTasks(): void
+> /** Prepares cosmetics by excluding cosmetics based on the cosmetic config. */
+> public function prepareCosmetics(): void
 > /** Sends a translated message to a player. **(DEPRECATED)** */
 > public function sendTranslated(CommandSender $sender, string $id): void
 > ```
