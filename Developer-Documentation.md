@@ -19,10 +19,10 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > ```php
 > $flyPE = Server::getInstance()->getPluginManager()->getPlugin('FlyPE');
 >
+> //$util = $flyPE->util;
 > //$config = $flyPE->config;
 > //$dataBase = $flyPE->dataBase;
 > 
-> //$messageTranslator = $flyPE->messageTranslator;
 > //$economy = $flyPE->economy;
 > //$sessionManager = $flyPE->sessionManager;
 > //$integration = $flyPE->integration;
@@ -88,10 +88,10 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > public function getType(): string
 > ```
 ***
-### MessageTranslator
-> This class is **(DEPRECATED)**.
+### Util
+> This class is used to keep code that cannot be classified into a specific class.
 > ```php
-> /** Sends a translated message to a player. */
+> /** Sends a translated message to a player. **(DEPRECATED)** */
 > public function sendTranslated(CommandSender $sender, string $id): void
 > ```
 ***
@@ -109,7 +109,7 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > ```
 ***
 ### Flight
-> This class is
+> This class is used to manage flight for players/worlds.
 > ```php
 > /** Toggles flight for a player and adjusts based on parameters given. Returns successful or not. */
 > public function toggleFlight(Player $player, ?bool $toggleMode = null, ?int $flightTime = null, bool $ignoreWorld = false): bool
