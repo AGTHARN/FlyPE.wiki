@@ -45,6 +45,17 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > ```
 
 ## API Usage
+### Util
+> This class is used to keep code that cannot be classified into a specific class.
+> ```php
+> /** Schedules repeating tasks. */
+> public function prepareTasks(): void
+> /** Prepares cosmetics by excluding cosmetics based on the cosmetic config. */
+> public function prepareCosmetics(): void
+> /** Sends a translated message to a player. **(DEPRECATED)** */
+> public function sendTranslated(CommandSender $sender, string $id): void
+> ```
+***
 ### Config
 > This class is used to manage configs.
 > ```php
@@ -90,15 +101,18 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > public function getType(): string
 > ```
 ***
-### Util
-> This class is used to keep code that cannot be classified into a specific class.
+### Economy
+> This class is
 > ```php
-> /** Schedules repeating tasks. */
-> public function prepareTasks(): void
-> /** Prepares cosmetics by excluding cosmetics based on the cosmetic config. */
-> public function prepareCosmetics(): void
-> /** Sends a translated message to a player. **(DEPRECATED)** */
-> public function sendTranslated(CommandSender $sender, string $id): void
+> /** */
+> 
+> ```
+***
+### SessionManager
+> This class is
+> ```php
+> /** */
+> 
 > ```
 ***
 ### Integration
@@ -128,17 +142,24 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > ```
 ***
 ### SoundList
-> This class is
+> This class is used to list all available sounds.
 > ```php
-> /** */
-> 
+> /** @var string[] */
+> public array $allSounds = []; //check source code
+>
+> /** Removes sounds that are excluded based on the cosmetic config. */
+> public function excludeSounds(): void
 > ```
 ***
 ### SoundManager
-> This class is
+> This class is to manage sounds.
 > ```php
-> /** */
-> 
+> /** Sets toggle flight sound for a player. */
+> public function setFlightSound(Player $player, string $soundName): void
+> /** Removes toggle flight sound for a player. */
+> public function removeFlightSound(Player $player): void
+> /** Returns sound based on the sound name given. Returns null if doesn't exist. */
+> public function getSoundFromString(string $soundName): ?Sound
 > ```
 ***
 ### ParticleList
