@@ -1,7 +1,7 @@
 # Developer Documentation
 ![devdoc](https://media.discordapp.net/attachments/489366022172966922/922049514678931456/devdoc.png?width=1261&height=254)
 
-This page will guide you through the use of FlyPE's API. The purpose of this documentation is to only make it easier to look. Do not copy this documentation blindly and use only what you need!
+This page will guide you through the use of FlyPE's API. The purpose of this documentation is to solely make it easier to explore. Do not copy this documentation blindly and use only what you need! This requires basic PHP knowledge!
 
 ***NOTE: THE DOCUMENTATION IS BASED ON AN UNRELEASED/UNPUSHED VERSION OF FLYPE!***
 
@@ -223,20 +223,35 @@ This page will guide you through the use of FlyPE's API. The purpose of this doc
 > public function removeFlightParticle(Player $player): void
 > /** Returns particle based on the particle name given. Returns null if doesn't exist. */
 > public function getParticleFromString(string $particleName): ?Particle
+> /** Returns all player particle sessions. */
+> public function getParticleSessions(): array
 > ```
 ***
 ### EffectList
 > This class is
 > ```php
-> /** */
+> /** @var string[] */
+> public array $allEffects; // check source code
 > 
+> /** Removes effects that are excluded based on the cosmetic config. */
+> public function excludeEffects(): void
 > ```
 ***
 ### EffectManager
 > This class is
 > ```php
-> /** */
-> 
+> /** Adds a new player effect session which would be handled in a task. Returns successful or not. */
+> public function addEffectSession(Player $player, string $effectReal): bool
+> /** Removes player effect session if it exists. Returns successful or not. */
+> public function removeEffectSession(Player $player): bool
+> /** Sets flight effect for a player. */
+> public function setFlightEffect(Player $player, string $effectName): void
+> /** Removes flight effect for a player. */
+> public function removeFlightEffect(Player $player): void
+> /** Returns effect based on the effect name given. Returns null if doesn't exist. */
+> public function getEffectFromString(string $effectName): ?Effect
+> /** Returns all player effect sessions. */
+> public function getEffectSessions(): array
 > ```
 ***
 ### CapeList
